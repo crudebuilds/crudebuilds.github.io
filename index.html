@@ -56,6 +56,17 @@ header { padding: clamp(36px, 9svh, 96px) var(--edge) 0; color: var(--pale); }
 .sign::after { right: 32px; }
 h2 { margin-top: 8px; font: 400 clamp(2.25rem, 1.8rem + 1.4vw, 3rem)/1 Workbench, monospace; }
 .sign p { margin-top: .6em; }
+
+/* A picture of the app: in the sign on phones, otherwise standing beside it. 75 cells wide, so that its frame has the pixels of the scene. */
+.phone { --cell: 3px; display: block; width: calc(75 * var(--cell)); height: auto; margin: 24px auto 0; filter: drop-shadow(calc(2 * var(--cell)) calc(2 * var(--cell)) 0 #120d1455); }
+@media (min-width: 860px) {
+  .phone { position: absolute; left: calc(100% + 40px); bottom: -48px; margin: 0; }
+  .sign:has(.phone) { margin-top: 76px; margin-right: calc(75 * 3px + 40px); }
+}
+@media (min-width: 1300px) and (min-height: 940px) {
+  .phone { --cell: 4px; }
+  .sign:has(.phone) { margin-top: 212px; margin-right: calc(75 * 4px + 40px); }
+}
 .key {
   display: inline-block; margin: 24px 4px 4px; padding: 13px 20px; font-weight: 600; line-height: 1.2; color: var(--ink); text-decoration: none; background: var(--sulphur);
   box-shadow: inset 4px 4px 0 #fff1a8, inset -4px -4px 0 #b9812f, 0 -4px 0 var(--crude), 0 4px 0 var(--crude), -4px 0 0 var(--crude), 4px 0 0 var(--crude);
@@ -93,6 +104,7 @@ footer { display: flex; flex-wrap: wrap; gap: 12px 32px; padding: 84px var(--edg
     <li class="sign">
       <h2>CrudeRPN</h2>
       <p>An RPN calculator for Android with real fractions and roots, and a stack you work on with finger or pen. No ads, no permissions, no internet access.</p>
+      <img class="phone" src="/cruderpn.png" width="600" height="1176" alt="CrudeRPN on a phone. On the stack are 1/3, 2√2 and 5. A finger holds +, and below the stack stands the sum: 16/3 + 2√2.">
       <a class="key" href="https://github.com/crudebuilds/cruderpn">CrudeRPN on GitHub</a>
     </li>
   </ul>
@@ -133,13 +145,14 @@ footer { display: flex; flex-wrap: wrap; gap: 12px 32px; padding: 84px var(--edg
     S = innerWidth >= 700 ? 4 : 3;
     W = Math.ceil(root.clientWidth / S);
     // Beside the signs if there is room, otherwise on a hill behind them
-    const right = Math.max(...[...signs.children].map(s => s.offsetLeft + s.offsetWidth)) / S, room = W - right;
+    const from = root.getBoundingClientRect(), boxes = [...signs.querySelectorAll('.sign, .phone')].map(s => s.getBoundingClientRect());
+    const right = (Math.max(...boxes.map(b => b.right)) - from.left) / S, room = W - right;
     hill = room < 76;
     root.classList.toggle('hill', hill);
     H = Math.ceil(root.offsetHeight / S);
     ground = Math.round(footer.offsetTop / S);
     const sky = (header.offsetTop + header.offsetHeight) / S;
-    const top = (signs.offsetTop + Math.min(...[...signs.children].map(s => s.offsetTop))) / S;
+    const top = (Math.min(...[...signs.querySelectorAll('.sign, .phone')].map(s => s.getBoundingClientRect().top)) - from.top) / S;
     base = hill ? Math.round(top) - 4 : ground;
     const k = hill ? Math.max(.4, Math.min(.8, (base - sky - 4) / 76, (W - 12) / 100)) : Math.min(1.25, room / 112, (ground - sky * .7) / 80);
     pump = { k, x: Math.round(hill ? W - 46 * k - 6 : right + room / 2 + 4 * k) };
