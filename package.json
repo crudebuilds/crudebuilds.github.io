@@ -1,0 +1,20 @@
+{
+  "name": "crudebuilds.github.io",
+  "private": true,
+  "description": "The project page of crudebuilds. Nothing here is needed to publish it, only to check it.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "sirv . --dev",
+    "check": "biome check .",
+    "fix": "biome check --write .",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@playwright/test": "^1.66.1",
+    "sirv-cli": "^3.0.1"
+  }
+}

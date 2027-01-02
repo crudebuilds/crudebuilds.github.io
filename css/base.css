@@ -1,0 +1,63 @@
+@layer base, page, components;
+
+@font-face {
+  font-family: Workbench;
+  src: url("/fonts/workbench.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Barlow;
+  font-weight: 400;
+  src: url("/fonts/barlow-400.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Barlow;
+  font-weight: 600;
+  src: url("/fonts/barlow-600.woff2") format("woff2");
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --petrol: #0b3640;
+    --sulphur: #f5cf55;
+    --pale: #fff6cf;
+    --sand: #d9b35c;
+    --crude: #120d14;
+    --ink: #24140f;
+    --gold-light: #fff1a8;
+    --gold-dark: #b9812f;
+
+    --sans: Barlow, "Segoe UI", sans-serif;
+    --pixel: Workbench, monospace;
+
+    /* The dark pixel outline of keys and signs. The corners stay open, as on old sprites. */
+    --outline: 0 -4px 0 var(--crude), 0 4px 0 var(--crude), -4px 0 0 var(--crude), 4px 0 0 var(--crude);
+  }
+
+  *,
+  ::before,
+  ::after {
+    box-sizing: border-box;
+    margin: 0;
+  }
+
+  html {
+    background: var(--sand);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    font: 400 1.1875rem / 1.5 var(--sans);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 4px solid var(--ink);
+    outline-offset: 6px;
+  }
+}

@@ -1,0 +1,42 @@
+@layer components {
+  /* Links that look like the keys of an old machine */
+  .key {
+    --bevel: inset 4px 4px 0 var(--gold-light), inset -4px -4px 0 var(--gold-dark);
+
+    display: inline-block;
+    margin: 4px;
+    padding: 13px 20px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--ink);
+    text-decoration: none;
+    background: var(--sulphur);
+    box-shadow: var(--bevel), var(--outline);
+
+    @media (hover: hover) {
+      &:hover {
+        background: #ffe07a;
+      }
+    }
+
+    /* Pressed: the light comes from the other side, and the writing moves by half a pixel. */
+    &:active {
+      --bevel: inset 4px 4px 0 var(--gold-dark), inset -4px -4px 0 var(--gold-light);
+
+      padding: 15px 18px 11px 22px;
+    }
+  }
+
+  .plain {
+    font-weight: 600;
+    color: inherit;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.22em;
+
+    @media (hover: hover) {
+      &:hover {
+        text-decoration-thickness: 4px;
+      }
+    }
+  }
+}

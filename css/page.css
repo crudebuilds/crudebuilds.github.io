@@ -1,0 +1,113 @@
+@layer page {
+  /* One picture from the sky to the sand, with the text on top of it. It is also the container for all sizes below. */
+  .field {
+    container-type: inline-size;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: max(100svh, 660px);
+    overflow: hidden;
+
+    /* Flat colours stand in for the scene until the script has drawn it. */
+    background: linear-gradient(var(--petrol), #23757a 60%, var(--sulphur));
+
+    > * {
+      --cell: 3px; /* one pixel of the scene, js/survey.js reads it */
+      --edge: clamp(20px, 7cqi, 112px);
+
+      position: relative;
+
+      @container (width >= 700px) {
+        --cell: 4px;
+      }
+    }
+
+    &.drawn {
+      background: none;
+    }
+  }
+
+  .scene {
+    position: absolute;
+    inset: 0 auto auto 0;
+    image-rendering: pixelated;
+    pointer-events: none;
+  }
+
+  header {
+    padding: clamp(36px, 9svh, 96px) var(--edge) 0;
+    color: var(--pale);
+  }
+
+  .home {
+    display: block;
+    width: fit-content;
+
+    @media (hover: hover) {
+      &:hover {
+        filter: brightness(1.12);
+      }
+    }
+
+    &:focus-visible {
+      outline-color: var(--pale);
+    }
+  }
+
+  .wordmark {
+    --pixel-size: 4px;
+
+    display: block;
+    width: calc(68 * var(--pixel-size));
+    height: auto;
+
+    @container (width >= 700px) {
+      --pixel-size: 5px;
+    }
+
+    @container (width >= 1000px) {
+      --pixel-size: 7px;
+    }
+  }
+
+  .lead {
+    margin-block-start: 0.9em;
+    font-size: clamp(1.25rem, 1rem + 0.9cqi, 1.625rem);
+
+    /* Where it does not fit on one line, it breaks between the sentences. */
+    span {
+      display: inline-block;
+    }
+  }
+
+  main {
+    margin-block-start: auto;
+  }
+
+  /* One sign per project, standing at the well */
+  .signs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 40px;
+    align-items: flex-end;
+    padding: 48px var(--edge) 0;
+    list-style: ""; /* with "none", VoiceOver does not call it a list any more */
+
+    /* The script sets .hill where the pumpjack has no room beside the signs and stands behind them. */
+    .hill & {
+      padding-block-start: 212px;
+    }
+  }
+
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+    padding: 84px var(--edge) 32px;
+    background: var(--sand);
+
+    .drawn > & {
+      background: none;
+    }
+  }
+}
