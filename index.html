@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://crudebuilds.github.io/">
 <meta property="og:title" content="crudebuilds projects">
-<meta property="og:description" content="Free and open source. First: CrudeRPN, an RPN calculator for Android.">
+<meta property="og:description" content="Free software. We drill, you keep the product. First: CrudeRPN, an RPN calculator for Android.">
 <meta property="og:image" content="https://crudebuilds.github.io/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -46,6 +46,7 @@ header { padding: clamp(36px, 9svh, 96px) var(--edge) 0; color: var(--pale); }
 @media (min-width: 700px) { .wordmark { width: calc(68 * 5px); } }
 @media (min-width: 1000px) { .wordmark { width: calc(68 * 7px); } }
 .lead { margin-top: .9em; font-size: clamp(1.25rem, 1rem + .9vw, 1.625rem); }
+.lead span { display: inline-block; } /* where it does not fit on one line, it breaks between the sentences */
 
 /* One sign per project, standing at the well */
 .signs { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 4px 40px; margin-top: auto; padding: 48px var(--edge) 0; list-style: none; }
@@ -96,7 +97,7 @@ footer { display: flex; flex-wrap: wrap; gap: 12px 32px; padding: 84px var(--edg
 <path fill="#c47f2c" d="M1 9h5v1h-5zM7 9h2v1h-2zM14 9h5v1h-5zM21 9h5v1h-5zM28 9h5v1h-5zM34 9h5v1h-5zM42 9h5v1h-5zM48 9h2v1h-2zM51 9h2v1h-2zM55 9h5v1h-5zM61 9h5v1h-5z"/>
 </svg>
     </h1>
-    <p class="lead">Every project, with its source code.</p>
+    <p class="lead">Free software. <span>We drill, you keep the product.</span></p>
   </header>
 
   <!-- A new project is one more <li class="sign">. The scene makes room by itself. -->
